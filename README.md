@@ -248,14 +248,19 @@ GitHub Actions (`.github/workflows/android.yml`) her push'ta:
 2. **e2e** — Android 14 emülatöründe APK'yı kurar, sunucuyu başlatır, emülatöre gerçek SMS'ler gönderir ve tüm
    araçları HTTP üzerinden dener (resmî MCP TypeScript SDK istemcisi dahil), izin kapısını, arayüzü ve çökme
    olmadığını denetler. Ekran görüntüleri `e2e-output` artifact'ında.
-3. **release** — `v*` etiketlerinde (ör. `v0.2.0`) testler geçerse GitHub Release oluşturup APK'yı ekler.
-   Sürüm notları varsa `docs/releases/<etiket>.md` dosyasından alınır.
+3. **release** — sürüm istendiğinde, testler geçerse etiketi (ör. `v0.2.0`) ve GitHub Release'i oluşturup
+   APK'yı ekler. Sürüm notları varsa `docs/releases/<etiket>.md` dosyasından alınır.
 
-Yeni sürüm yayınlamak:
+Yeni sürüm yayınlamanın iki yolu var:
 
-```bash
-git tag v0.2.0 && git push origin v0.2.0
-```
+- **GitHub'dan (telefondan da olur):** depo → **Actions** → **Android** → **Run workflow** → dalı seçin,
+  *release* kutusuna sürümü yazın (ör. `0.2.0`) → **Run workflow**. Derleme ve testler geçince `v0.2.0` etiketi
+  ve sürüm otomatik oluşturulur.
+- **Komut satırından:** etiketi gönderin.
+
+  ```bash
+  git tag v0.2.0 && git push origin v0.2.0
+  ```
 
 ### İmzalama anahtarı (önemli)
 
