@@ -10,7 +10,6 @@ set -uo pipefail
 APK="$1"
 OUT="${2:-e2e-output}"
 PKG="dev.phonemcp.debug"
-SERVICE="$PKG/dev.phonemcp.app.server.McpServerService"
 ACTIVITY="$PKG/dev.phonemcp.app.ui.MainActivity"
 DEVICE_PORT=8765
 LOCAL_PORT=18765
@@ -40,6 +39,30 @@ rpc() { # method, params-json -> response body
 call_tool() { rpc tools/call "{\"name\":\"$1\",\"arguments\":$2}"; }
 tool_text() { jq -r '.result.content[0].text // empty'; }
 send_sms() { adb emu sms send "$1" "$2" >/dev/null; }
+tap_text() {
+  adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
+  adb pull /sdcard/ui.xml "$OUT/ui-$2.xml" >/dev/null 2>&1
+  local xy
+  xy=$(python3 - "$OUT/ui-$2.xml" "$1" <<'PY'
+import re, sys, xml.etree.ElementTree as ET
+root = ET.parse(sys.argv[1]).getroot()
+for node in root.iter("node"):
+    if node.get("text") == sys.argv[2]:
+        x1, y1, x2, y2 = map(int, re.findall(r"\d+", node.get("bounds")))
+        print((x1 + x2) // 2, (y1 + y2) // 2)
+        break
+PY
+)
+  [ -n "$xy" ] && adb shell input tap $xy
+}
+tap_text_wait() { # text, label: retries until the text is on screen
+  for _ in $(seq 1 10); do
+    tap_text "$1" "$2" && return 0
+    sleep 1
+  done
+  return 1
+}
+
 
 echo "== install"
 adb wait-for-device
@@ -53,7 +76,8 @@ done
 echo "== start"
 adb shell am start -W -n "$ACTIVITY" >/dev/null
 sleep 2
-adb shell am start-foreground-service -n "$SERVICE" -a dev.phonemcp.action.START
+# The service is not exported, so start it the way a user does: the "Start server" button.
+tap_text_wait "Start server" start || fail "Start server button not found"
 adb forward "tcp:$LOCAL_PORT" "tcp:$DEVICE_PORT"
 for _ in $(seq 1 30); do
   curl -sf "$BASE/health" >/dev/null && break
@@ -150,22 +174,6 @@ else
 fi
 
 echo "== UI"
-tap_text() {
-  adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
-  adb pull /sdcard/ui.xml "$OUT/ui-$2.xml" >/dev/null 2>&1
-  local xy
-  xy=$(python3 - "$OUT/ui-$2.xml" "$1" <<'PY'
-import re, sys, xml.etree.ElementTree as ET
-root = ET.parse(sys.argv[1]).getroot()
-for node in root.iter("node"):
-    if node.get("text") == sys.argv[2]:
-        x1, y1, x2, y2 = map(int, re.findall(r"\d+", node.get("bounds")))
-        print((x1 + x2) // 2, (y1 + y2) // 2)
-        break
-PY
-)
-  [ -n "$xy" ] && adb shell input tap $xy
-}
 adb shell am start -W -n "$ACTIVITY" >/dev/null
 sleep 3
 adb exec-out screencap -p > "$OUT/screen-server.png"
@@ -185,8 +193,11 @@ check "Activity tab lists tool calls" grep -q "messages_search" "$OUT/ui-Activit
 check "Connectors tab lists the messages connector" grep -q "Messages (SMS/MMS)" "$OUT/ui-Connectors.xml"
 
 echo "== stop"
-adb shell am startservice -n "$SERVICE" -a dev.phonemcp.action.STOP >/dev/null
+tap_text_wait "Server" stop-tab || fail "Server tab not found"
+sleep 1
+tap_text_wait "Stop" stop || fail "Stop button not found"
 sleep 3
+adb exec-out screencap -p > "$OUT/screen-stopped.png"
 check "server stops" bash -c "! curl -sf --max-time 3 $BASE/health >/dev/null"
 
 adb logcat -d > "$OUT/logcat.txt" || true
