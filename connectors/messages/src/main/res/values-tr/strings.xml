@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="messages_connector_name">Mesajlar (SMS/MMS)</string>
+    <string name="messages_connector_description">Telefonda kayıtlı kısa mesajları okur, arar ve gönderir — Google Mesajlar\'da gördüğünüz SMS/MMS\'lerin aynısı. RCS sohbetlerine diğer uygulamalar erişemez.</string>
+    <string name="messages_perm_read_label">Mesajları okuma</string>
+    <string name="messages_perm_read_rationale">Sohbetleri listelemek, mesajları okuyup aramak ve yeni mesajları beklemek için gerekir.</string>
+    <string name="messages_perm_send_label">Mesaj gönderme</string>
+    <string name="messages_perm_send_rationale">Yalnızca yapay zekânın sizin adınıza SMS göndermesini istiyorsanız gerekir. Operatör ücreti uygulanabilir.</string>
+    <string name="messages_perm_contacts_label">Kişileri okuma</string>
+    <string name="messages_perm_contacts_rationale">İsteğe bağlı: numaralar yerine kişi adlarını gösterir ve yapay zekânın bir kişinin numarasını bulmasını sağlar.</string>
+</resources>

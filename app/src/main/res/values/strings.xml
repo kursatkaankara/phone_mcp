@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Phone MCP</string>
+
+    <string name="tab_server">Server</string>
+    <string name="tab_connectors">Connectors</string>
+    <string name="tab_activity">Activity</string>
+    <string name="tab_settings">Settings</string>
+
+    <string name="status_running">Running</string>
+    <string name="status_stopped">Stopped</string>
+    <string name="status_starting">Starting…</string>
+    <string name="status_failed">Could not start</string>
+    <string name="server_listening">Listening on %1$s:%2$d</string>
+    <string name="last_client">Last client: %1$s · %2$s</string>
+
+    <string name="action_start">Start server</string>
+    <string name="action_stop">Stop</string>
+    <string name="action_copy">Copy</string>
+    <string name="action_show">Show</string>
+    <string name="action_hide">Hide</string>
+    <string name="action_regenerate">Regenerate</string>
+    <string name="action_grant">Grant</string>
+    <string name="action_grant_all">Grant all</string>
+    <string name="action_app_settings">Open app settings</string>
+    <string name="action_apply">Apply</string>
+    <string name="action_clear">Clear</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_open_guide">Open the setup guide</string>
+    <string name="copied">Copied to clipboard</string>
+
+    <string name="connection_title">Connection</string>
+    <string name="endpoint_local">Endpoint on this phone</string>
+    <string name="endpoint_lan">Endpoint on the local network</string>
+    <string name="token_title">Access key</string>
+    <string name="token_hint">Clients must send it as \"Authorization: Bearer &lt;key&gt;\" or put it in the URL (…/mcp/&lt;key&gt;). Anyone with the key can use the enabled tools — keep it secret.</string>
+    <string name="public_url_title">Public address (tunnel)</string>
+    <string name="public_url_label">Tunnel URL</string>
+    <string name="public_url_hint">The Claude app reaches connectors from the internet, so the phone needs a public HTTPS address, e.g. a Cloudflare tunnel to http://127.0.0.1:PORT. Paste its address here.</string>
+    <string name="connector_url_title">Connector URL for Claude</string>
+    <string name="connector_url_hint">In Claude: Settings → Connectors → Add custom connector, paste this URL. It contains your access key.</string>
+    <string name="regenerate_title">Regenerate access key?</string>
+    <string name="regenerate_message">Connected clients stop working until you give them the new key or connector URL.</string>
+
+    <string name="howto_title">How do I connect Claude?</string>
+    <string name="howto_body">1. Grant permissions under Connectors and start the server.\n2. Claude app / claude.ai: expose the server with a tunnel (e.g. cloudflared in Termux), paste the tunnel address above and add the connector URL as a custom connector.\n3. Claude Desktop or Claude Code on the same Wi-Fi: enable local network access in Settings and use the local network endpoint with the access key.</string>
+
+    <string name="connectors_intro">Each connector links one phone app to your AI. Turn off anything you do not want to expose; changes apply immediately.</string>
+    <string name="connectors_permissions">Permissions</string>
+    <string name="connectors_tools">Tools</string>
+    <string name="permission_optional">optional</string>
+    <string name="tool_read_only">Read only</string>
+    <string name="tool_acts">Performs actions</string>
+    <string name="tool_needs">Needs permission: %1$s</string>
+
+    <string name="activity_title">Recent tool calls</string>
+    <string name="activity_empty">No tool calls yet.\nEverything your AI does through Phone MCP is listed here.</string>
+
+    <string name="settings_network">Network</string>
+    <string name="settings_port">Port</string>
+    <string name="settings_port_invalid">Enter a port between 1024 and 65535</string>
+    <string name="settings_applied">Saved. The server restarts if it is running.</string>
+    <string name="settings_allow_lan">Allow local network connections</string>
+    <string name="settings_allow_lan_desc">Lets computers on the same network (or VPN such as Tailscale) connect. Off: only apps on this phone, e.g. a tunnel, can connect.</string>
+    <string name="settings_running">Background operation</string>
+    <string name="settings_auto_start">Start after reboot</string>
+    <string name="settings_auto_start_desc">Restart the server automatically when the phone boots, if it was running.</string>
+    <string name="settings_keep_awake">Keep the phone awake while running</string>
+    <string name="settings_keep_awake_desc">Holds a partial wake lock so requests are answered while the screen is off. Uses more battery.</string>
+    <string name="settings_battery">Battery optimization is on: Android may pause the server in the background.</string>
+    <string name="settings_battery_ok">Battery optimization is off for Phone MCP.</string>
+    <string name="settings_battery_action">Turn off battery optimization</string>
+    <string name="settings_restricted_title">Permission dialog greyed out?</string>
+    <string name="settings_restricted_body">Android blocks sensitive permissions such as SMS for apps installed from an APK. Open the app settings, tap ⋮ (top right) → \"Allow restricted settings\", then grant the permission again.</string>
+    <string name="settings_about">About</string>
+    <string name="settings_version">Version %1$s</string>
+    <string name="settings_source">Source code and documentation</string>
+
+    <string name="notification_channel_server">MCP server</string>
+    <string name="notification_channel_server_description">Shown while the MCP server is running</string>
+    <string name="notification_running">MCP server running on port %1$d</string>
+    <string name="notification_last_call">Last: %1$s at %2$s</string>
+    <string name="notification_last_client">Last client: %1$s</string>
+    <string name="notification_waiting">Waiting for connections</string>
+    <string name="error_port_in_use">Port %1$d is already in use. Choose another port in Settings.</string>
+</resources>

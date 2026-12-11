@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Phone outline with a connector plug: "connect the phone to your AI". Content stays in the 66dp safe zone. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- phone body -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="4"
+        android:pathData="M42,30 h24 a5,5 0 0 1 5,5 v38 a5,5 0 0 1 -5,5 h-24 a5,5 0 0 1 -5,-5 v-38 a5,5 0 0 1 5,-5 z" />
+    <!-- speaker -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M49,35 h10 a1.5,1.5 0 0 1 0,3 h-10 a1.5,1.5 0 0 1 0,-3 z" />
+    <!-- plug prongs -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M48.5,46 h3 v6 h-3 z M56.5,46 h3 v6 h-3 z" />
+    <!-- plug body -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M45,52 h18 v5 a9,9 0 0 1 -9,9 a9,9 0 0 1 -9,-9 z" />
+    <!-- cable -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M52.5,66 h3 v6 h-3 z" />
+</vector>

@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_server">Sunucu</string>
+    <string name="tab_connectors">Bağlayıcılar</string>
+    <string name="tab_activity">Etkinlik</string>
+    <string name="tab_settings">Ayarlar</string>
+
+    <string name="status_running">Çalışıyor</string>
+    <string name="status_stopped">Durduruldu</string>
+    <string name="status_starting">Başlatılıyor…</string>
+    <string name="status_failed">Başlatılamadı</string>
+    <string name="server_listening">%1$s:%2$d adresinde dinliyor</string>
+    <string name="last_client">Son istemci: %1$s · %2$s</string>
+
+    <string name="action_start">Sunucuyu başlat</string>
+    <string name="action_stop">Durdur</string>
+    <string name="action_copy">Kopyala</string>
+    <string name="action_show">Göster</string>
+    <string name="action_hide">Gizle</string>
+    <string name="action_regenerate">Yenile</string>
+    <string name="action_grant">İzin ver</string>
+    <string name="action_grant_all">Tümüne izin ver</string>
+    <string name="action_app_settings">Uygulama ayarlarını aç</string>
+    <string name="action_apply">Uygula</string>
+    <string name="action_clear">Temizle</string>
+    <string name="action_cancel">Vazgeç</string>
+    <string name="action_open_guide">Kurulum rehberini aç</string>
+    <string name="copied">Panoya kopyalandı</string>
+
+    <string name="connection_title">Bağlantı</string>
+    <string name="endpoint_local">Bu telefondaki adres</string>
+    <string name="endpoint_lan">Yerel ağdaki adres</string>
+    <string name="token_title">Erişim anahtarı</string>
+    <string name="token_hint">İstemciler bunu \"Authorization: Bearer &lt;anahtar&gt;\" başlığıyla ya da URL içinde (…/mcp/&lt;anahtar&gt;) göndermelidir. Anahtara sahip herkes etkin araçları kullanabilir — gizli tutun.</string>
+    <string name="public_url_title">Genel adres (tünel)</string>
+    <string name="public_url_label">Tünel adresi</string>
+    <string name="public_url_hint">Claude uygulaması bağlayıcılara internet üzerinden ulaşır; bu yüzden telefonun herkese açık bir HTTPS adresi olmalı (ör. http://127.0.0.1:PORT adresine yönlenen bir Cloudflare tüneli). Tünel adresini buraya yapıştırın.</string>
+    <string name="connector_url_title">Claude bağlayıcı URL\'si</string>
+    <string name="connector_url_hint">Claude\'da: Ayarlar → Bağlayıcılar → Özel bağlayıcı ekle, bu URL\'yi yapıştırın. URL erişim anahtarınızı içerir.</string>
+    <string name="regenerate_title">Erişim anahtarı yenilensin mi?</string>
+    <string name="regenerate_message">Bağlı istemciler, yeni anahtarı veya bağlayıcı URL\'sini verene kadar çalışmaz.</string>
+
+    <string name="howto_title">Claude\'u nasıl bağlarım?</string>
+    <string name="howto_body">1. Bağlayıcılar sekmesinden izinleri verin ve sunucuyu başlatın.\n2. Claude uygulaması / claude.ai: sunucuyu bir tünelle dışarı açın (ör. Termux\'ta cloudflared), tünel adresini yukarıya yapıştırın ve bağlayıcı URL\'sini özel bağlayıcı olarak ekleyin.\n3. Aynı Wi-Fi\'daki Claude Desktop veya Claude Code: Ayarlar\'dan yerel ağ erişimini açın ve yerel ağ adresini erişim anahtarıyla kullanın.</string>
+
+    <string name="connectors_intro">Her bağlayıcı, telefondaki bir uygulamayı yapay zekânıza bağlar. Paylaşmak istemediğiniz her şeyi kapatın; değişiklikler hemen uygulanır.</string>
+    <string name="connectors_permissions">İzinler</string>
+    <string name="connectors_tools">Araçlar</string>
+    <string name="permission_optional">isteğe bağlı</string>
+    <string name="tool_read_only">Yalnızca okur</string>
+    <string name="tool_acts">İşlem yapar</string>
+    <string name="tool_needs">Gerekli izin: %1$s</string>
+
+    <string name="activity_title">Son araç çağrıları</string>
+    <string name="activity_empty">Henüz araç çağrısı yok.\nYapay zekânızın Phone MCP üzerinden yaptığı her şey burada listelenir.</string>
+
+    <string name="settings_network">Ağ</string>
+    <string name="settings_port">Port</string>
+    <string name="settings_port_invalid">1024 ile 65535 arasında bir port girin</string>
+    <string name="settings_applied">Kaydedildi. Sunucu çalışıyorsa yeniden başlatılır.</string>
+    <string name="settings_allow_lan">Yerel ağ bağlantılarına izin ver</string>
+    <string name="settings_allow_lan_desc">Aynı ağdaki (veya Tailscale gibi bir VPN\'deki) bilgisayarların bağlanmasını sağlar. Kapalıyken yalnızca bu telefondaki uygulamalar (ör. tünel) bağlanabilir.</string>
+    <string name="settings_running">Arka planda çalışma</string>
+    <string name="settings_auto_start">Yeniden başlatınca çalıştır</string>
+    <string name="settings_auto_start_desc">Telefon açıldığında, daha önce çalışıyorsa sunucuyu otomatik başlatır.</string>
+    <string name="settings_keep_awake">Çalışırken telefonu uyanık tut</string>
+    <string name="settings_keep_awake_desc">Ekran kapalıyken de isteklerin yanıtlanması için kısmi uyanık kalma kilidi tutar. Daha fazla pil kullanır.</string>
+    <string name="settings_battery">Pil optimizasyonu açık: Android sunucuyu arka planda duraklatabilir.</string>
+    <string name="settings_battery_ok">Phone MCP için pil optimizasyonu kapalı.</string>
+    <string name="settings_battery_action">Pil optimizasyonunu kapat</string>
+    <string name="settings_restricted_title">İzin penceresi açılmıyor mu?</string>
+    <string name="settings_restricted_body">Android, APK ile yüklenen uygulamalarda SMS gibi hassas izinleri engeller. Uygulama ayarlarını açın, sağ üstteki ⋮ → \"Kısıtlanmış ayarlara izin ver\" seçeneğine dokunun ve izni yeniden verin.</string>
+    <string name="settings_about">Hakkında</string>
+    <string name="settings_version">Sürüm %1$s</string>
+    <string name="settings_source">Kaynak kod ve belgeler</string>
+
+    <string name="notification_channel_server">MCP sunucusu</string>
+    <string name="notification_channel_server_description">MCP sunucusu çalışırken gösterilir</string>
+    <string name="notification_running">MCP sunucusu %1$d portunda çalışıyor</string>
+    <string name="notification_last_call">Son: %1$s, %2$s</string>
+    <string name="notification_last_client">Son istemci: %1$s</string>
+    <string name="notification_waiting">Bağlantı bekleniyor</string>
+    <string name="error_port_in_use">%1$d portu kullanımda. Ayarlar\'dan başka bir port seçin.</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="messages_connector_name">Messages (SMS/MMS)</string>
+    <string name="messages_connector_description">Read, search and send text messages stored on the phone — the same SMS/MMS that Google Messages shows. RCS chats are not accessible to other apps.</string>
+    <string name="messages_perm_read_label">Read messages</string>
+    <string name="messages_perm_read_rationale">Needed to list conversations, read and search messages and wait for new ones.</string>
+    <string name="messages_perm_send_label">Send messages</string>
+    <string name="messages_perm_send_rationale">Needed only if you want the AI to send SMS on your behalf. Carrier charges may apply.</string>
+    <string name="messages_perm_contacts_label">Read contacts</string>
+    <string name="messages_perm_contacts_rationale">Optional: shows contact names instead of bare numbers and lets the AI find a contact\'s number.</string>
+</resources>
