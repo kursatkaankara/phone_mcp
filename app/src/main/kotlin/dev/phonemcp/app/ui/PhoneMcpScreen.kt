@@ -37,7 +37,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Build
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Home
-import androidx.compose.material.icons.filled.List
+import androidx.compose.material.icons.automirrored.filled.List
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.AlertDialog
@@ -104,7 +104,7 @@ private const val GUIDE_URL = "$PROJECT_URL#readme"
 private enum class Tab(@StringRes val label: Int, val icon: ImageVector) {
     Server(R.string.tab_server, Icons.Filled.Home),
     Connectors(R.string.tab_connectors, Icons.Filled.Build),
-    Activity(R.string.tab_activity, Icons.Filled.List),
+    Activity(R.string.tab_activity, Icons.AutoMirrored.Filled.List),
     Preferences(R.string.tab_settings, Icons.Filled.Settings),
 }
 
