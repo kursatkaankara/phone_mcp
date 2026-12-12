@@ -262,33 +262,33 @@ Yeni sürüm yayınlamanın iki yolu var:
   git tag v0.2.0 && git push origin v0.2.0
   ```
 
-### İmzalama anahtarı (önemli)
+### İmzalama anahtarı
 
-Android bir uygulamanın güncellemesini yalnızca **aynı anahtarla imzalanmışsa** kabul eder. Depoda imzalama
-anahtarı tanımlı değilse CI, release APK'yı o çalışmaya özel geçici bir anahtarla imzalar; bu durumda her yeni
-sürümü kurmadan önce eskisini kaldırmanız gerekir. Kalıcı anahtar tanımlamak için bir kez:
+Android bir uygulamanın güncellemesini yalnızca **aynı anahtarla imzalanmışsa** kabul eder. Bu yüzden release
+anahtarı depoda durur: `app/signing/release.jks` ve parolaları `app/signing/release.properties`. Yerelde ya da
+CI'da yapılan her release derlemesi bu anahtarla imzalanır, yeni sürümler eskilerin üzerine kurulur. CI, release
+APK'nın gerçekten bu anahtarla imzalandığını denetler; değilse derleme başarısız olur.
 
-```bash
-keytool -genkeypair -v -keystore phone-mcp-release.jks -alias phone-mcp -keyalg RSA -keysize 4096 -validity 10000
-```
+Sertifika SHA-256 parmak izi:
+`0D:44:01:56:14:C1:73:5C:91:7F:65:4A:3D:61:74:74:92:CD:4A:EA:96:A2:D6:35:F8:0B:FA:C0:89:07:66:F5`
 
-```bash
-base64 -w0 phone-mcp-release.jks > keystore.b64
-```
+> **Dikkat:** Anahtar depoda olduğu için depoyu görebilen herkes bu anahtarla APK imzalayabilir. Böyle bir APK,
+> telefonunuzdaki Phone MCP'nin üzerine "güncelleme" olarak kurulup SMS izinlerini devralabilir. APK'yı yalnızca
+> bu deponun Releases sayfasından indirin. Daha güvenli hâle getirmek için depoyu gizli (private) yapabilirsiniz.
 
-(macOS'ta: `base64 -i phone-mcp-release.jks -o keystore.b64`.) Ardından GitHub → depo → **Settings → Secrets and
-variables → Actions** altında şu gizli değerleri ekleyin (ya da `gh secret set` ile):
+**Anahtarı gizli değerlere taşımak (isteğe bağlı):** Aynı anahtarı GitHub → depo → **Settings → Secrets and
+variables → Actions** altına ekleyin; bu değerler depodaki anahtarın yerine geçer:
 
 | Secret | Değer |
 |---|---|
-| `SIGNING_KEYSTORE_BASE64` | `keystore.b64` dosyasının içeriği |
-| `SIGNING_STORE_PASSWORD` | keystore parolası |
+| `SIGNING_KEYSTORE_BASE64` | `base64 -w0 app/signing/release.jks` çıktısı |
+| `SIGNING_STORE_PASSWORD` | `release.properties` içindeki `storePassword` |
 | `SIGNING_KEY_ALIAS` | `phone-mcp` |
-| `SIGNING_KEY_PASSWORD` | anahtar parolası (keytool ayrı sormadıysa boş bırakılabilir) |
+| `SIGNING_KEY_PASSWORD` | `release.properties` içindeki `keyPassword` |
 
-`phone-mcp-release.jks` dosyasını ve parolasını güvenli bir yerde saklayın, depoya **eklemeyin** — kaybederseniz
-güncellemeler için yine kaldır-kur gerekir. Anahtarı ekledikten sonraki ilk sürüme geçerken eski (geçici anahtarlı)
-sürümü bir kez kaldırmanız gerekir.
+Sonra `app/signing/` klasörünü depodan silebilirsiniz. Anahtar git geçmişinde kalacağı için bu adım ancak depo
+gizliyse gerçek koruma sağlar. **Anahtarı değiştirmeyin ve kaybetmeyin**: başka bir anahtarla imzalanan sürüm,
+uygulama kaldırılmadan kurulamaz.
 
 ## Yol haritası
 

@@ -8,4 +8,6 @@ captures/
 .kotlin/
 *.jks
 *.keystore
+# The release key is committed on purpose (see app/signing/release.properties).
+!app/signing/release.jks
 !gradle/wrapper/gradle-wrapper.jar

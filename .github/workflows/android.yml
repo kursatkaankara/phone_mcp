@@ -69,9 +69,9 @@ jobs:
           if [ -n "$SIGNING_KEYSTORE_BASE64" ]; then
             echo "$SIGNING_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
             echo "PHONE_MCP_KEYSTORE=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
-            echo "Release APK will be signed with the repository's release key."
+            echo "Release APK will be signed with the key from the SIGNING_* secrets."
           else
-            echo "::warning title=Temporary signing key::The SIGNING_KEYSTORE_BASE64 secret is not set, so the release APK is signed with this runner's throwaway debug key. Add the signing secrets (see README) so future releases can update each other in place."
+            echo "Release APK will be signed with the key committed in app/signing/."
           fi
 
       - name: Build
@@ -96,7 +96,18 @@ jobs:
           cp app/build/outputs/apk/debug/*.apk "dist/debug/phone-mcp-${file_version}-debug.apk"
           (cd dist/release && sha256sum *.apk > SHA256SUMS.txt)
           apksigner="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)/apksigner"
-          "$apksigner" verify --print-certs dist/release/*.apk | head -3 || true
+          actual="$("$apksigner" verify --print-certs dist/release/*.apk | grep -m1 'SHA-256 digest' | awk '{print $NF}')"
+          echo "Release certificate SHA-256: $actual"
+          if [ -z "${PHONE_MCP_KEYSTORE:-}" ]; then
+            # Updates only install over an APK signed with the same key: make sure it is the committed one.
+            pw="$(sed -n 's/^storePassword=//p' app/signing/release.properties)"
+            alias="$(sed -n 's/^keyAlias=//p' app/signing/release.properties)"
+            expected="$(keytool -list -v -keystore app/signing/release.jks -storepass "$pw" -alias "$alias" | grep -m1 'SHA256:' | awk '{print $2}' | tr -d ':' | tr 'A-F' 'a-f')"
+            if [ "$actual" != "$expected" ]; then
+              echo "::error title=Wrong signing key::release APK is signed with $actual, expected the repository key $expected"
+              exit 1
+            fi
+          fi
           ls -l dist/*
 
       - uses: actions/upload-artifact@v4

@@ -1,4 +1,5 @@
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+import java.util.Properties
 
 plugins {
     alias(libs.plugins.android.application)
@@ -6,9 +7,32 @@ plugins {
     alias(libs.plugins.kotlin.compose)
 }
 
-// Release signing comes from the environment (GitHub Actions secrets). Without it, release
-// builds fall back to the debug key so CI still produces an installable APK.
-val releaseKeystore: File? = System.getenv("PHONE_MCP_KEYSTORE")?.let { file(it) }?.takeIf { it.isFile }
+// Release signing. By default the key committed in app/signing/ is used, so every build (local or
+// CI) is signed with the same key and new versions install over old ones. A keystore passed through
+// the environment (PHONE_MCP_KEYSTORE*, e.g. from GitHub Actions secrets) takes precedence.
+data class ReleaseKey(val store: File, val storePassword: String, val alias: String, val keyPassword: String)
+
+val releaseKey: ReleaseKey? = run {
+    val envStore = System.getenv("PHONE_MCP_KEYSTORE")?.let { file(it) }?.takeIf { it.isFile }
+    if (envStore != null) {
+        val storePassword = System.getenv("PHONE_MCP_KEYSTORE_PASSWORD").orEmpty()
+        return@run ReleaseKey(
+            store = envStore,
+            storePassword = storePassword,
+            alias = System.getenv("PHONE_MCP_KEY_ALIAS").orEmpty(),
+            // PKCS12 keystores (keytool's default) use the store password for the key too.
+            keyPassword = System.getenv("PHONE_MCP_KEY_PASSWORD")?.takeIf { it.isNotEmpty() } ?: storePassword,
+        )
+    }
+    val propsFile = file("signing/release.properties").takeIf { it.isFile } ?: return@run null
+    val props = Properties().apply { propsFile.inputStream().use { load(it) } }
+    ReleaseKey(
+        store = file("signing/${props.getProperty("storeFile")}"),
+        storePassword = props.getProperty("storePassword"),
+        alias = props.getProperty("keyAlias"),
+        keyPassword = props.getProperty("keyPassword"),
+    )
+}
 
 android {
     namespace = "dev.phonemcp.app"
@@ -23,14 +47,12 @@ android {
     }
 
     signingConfigs {
-        if (releaseKeystore != null) {
+        releaseKey?.let { key ->
             create("release") {
-                storeFile = releaseKeystore
-                storePassword = System.getenv("PHONE_MCP_KEYSTORE_PASSWORD")
-                keyAlias = System.getenv("PHONE_MCP_KEY_ALIAS")
-                // PKCS12 keystores (keytool's default) use the store password for the key too.
-                keyPassword = System.getenv("PHONE_MCP_KEY_PASSWORD")?.takeIf { it.isNotEmpty() }
-                    ?: System.getenv("PHONE_MCP_KEYSTORE_PASSWORD")
+                storeFile = key.store
+                storePassword = key.storePassword
+                keyAlias = key.alias
+                keyPassword = key.keyPassword
             }
         }
     }
