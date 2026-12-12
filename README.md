@@ -47,6 +47,16 @@ uygulaması ayrı bir **bağlayıcı (connector)** olarak eklenir.
 
 1. [Releases](https://github.com/kursatkaankara/phone_mcp/releases/latest) sayfasından son APK'yı indirip yükleyin
    (bilinmeyen kaynaklardan yüklemeye izin vermeniz istenebilir). Android 8.0 (API 26) ve üzeri gerekir.
+   - **"Uygulama, cihazınızı korumak için engellendi" (Google Play Protect):** Google, tarayıcıdan veya dosya
+     yöneticisinden yüklenen ve SMS okuma izni isteyen uygulamaları bazı ülkelerde doğrudan engelliyor; bu
+     pencerede "yine de yükle" seçeneği yoktur. Yüklemek için Play Store → profil resmi → **Play Protect** → sağ
+     üstteki ⚙ → **Uygulamaları Play Protect ile tara** seçeneğini geçici olarak kapatın, APK'yı yükleyin ve
+     seçeneği yeniden açın. Bilgisayarınız varsa `adb install phone-mcp-<sürüm>.apk` ile yüklemek de bu engele takılmaz.
+   - **Antivirüs uyarısı** (ör. Kaspersky `GenericML`): SMS okuma/gönderme + internet izinleri birlikte istendiği
+     için yapay zekâ tabanlı taramalar uygulamayı şüpheli sayabilir. APK'nın SHA-256 özetinin Releases sayfasındaki
+     `SHA256SUMS.txt` ile aynı olduğunu kontrol edin ve uygulamayı antivirüsün istisnalarına ekleyin.
+   - Samsung telefonlarda **Otomatik Engelleyici** açıksa (Ayarlar → Güvenlik ve gizlilik) APK yüklenemez; yükleme
+     sırasında kapatın.
 2. Uygulamayı açın → **Bağlayıcılar** sekmesi → **Tümüne izin ver**.
    - **İzin penceresi açılmıyorsa** (Android 13+ APK ile yüklenen uygulamalarda SMS izinlerini kısıtlar):
      Ayarlar → Uygulamalar → Phone MCP → sağ üstteki **⋮** → **Kısıtlanmış ayarlara izin ver**, ardından izni yeniden verin.
